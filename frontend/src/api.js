@@ -14,12 +14,12 @@ export function saveSession({ token, role }) {
 
 export const clearSession = () => ['token', 'role'].forEach((key) => localStorage.removeItem(key))
 
-// ---------- แจ้งเตือน + เรียก API ----------
+
 export const toast = ref({ show: false })
-export const busy = ref(false) // กำลังส่งข้อมูล (ใช้กับ :loading ของปุ่ม)
+export const busy = ref(false) 
 const notify = (text, color = 'success') => (toast.value = { show: true, text, color })
 
-// เรียก API แล้วแจ้งผล คืน true เมื่อสำเร็จ
+
 export async function send(call, successMessage) {
   busy.value = true
   try {

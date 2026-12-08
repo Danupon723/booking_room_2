@@ -96,5 +96,4 @@ app.get('/api/reports', requireRole('admin'), (req, res) => {
 })
 
 const port = Number(process.env.PORT) || 3000
-const host = process.env.HOST || '127.0.0.1'
-app.listen(port, host, () => console.log(`API พร้อมที่ http://${host}:${port}`))
+app.listen(port, '127.0.0.1', () => console.log(`API พร้อมที่ http://127.0.0.1:${port}`))
