@@ -96,4 +96,5 @@ app.get('/api/reports', requireRole('admin'), (req, res) => {
 })
 
 const port = Number(process.env.PORT) || 3000
-app.listen(port, '127.0.0.1', () => console.log(`API พร้อมที่ http://127.0.0.1:${port}`))
+const host = process.env.HOST || '127.0.0.1' // ใน Docker ตั้ง HOST=0.0.0.0 (พอร์ตไม่เปิดสู่ภายนอก, เข้าได้ผ่าน nginx เท่านั้น)
+app.listen(port, host, () => console.log(`API พร้อมที่ http://${host}:${port}`))
