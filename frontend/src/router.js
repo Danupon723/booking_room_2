@@ -7,13 +7,12 @@ const STAFF = ['staff', 'admin']
 // [ไฟล์หน้า (= path), ชื่อเมนู, ไอคอน, role ที่เข้าได้ (ไม่ใส่ = ทุก role)]
 const appPages = [
   ['home', 'หน้าแรก', 'mdi-home'],
-  ['bookinglist', 'จองห้องพัก', 'mdi-bed', ['guest']],
-  ['myBookings', 'การจองของฉัน', 'mdi-calendar-check', ['guest']],
+  ['bookinglist', 'จองห้องพัก', 'mdi-bed', ['user']],
+  ['myBookings', 'การจองของฉัน', 'mdi-calendar-check', ['user']],
   ['bookings', 'รายการจองทั้งหมด', 'mdi-format-list-bulleted', STAFF],
   ['checkin', 'เช็คอิน/เช็คเอาท์', 'mdi-key', STAFF],
   ['rooms', 'จัดการห้อง', 'mdi-door', ['admin']],
   ['staff', 'จัดการพนักงาน', 'mdi-account-group', ['admin']],
-  ['reports', 'รายงาน', 'mdi-chart-bar', ['admin']],
 ].map(([file, title, icon, roles]) => ({
   path: file === 'home' ? '' : file,
   component: page(file),

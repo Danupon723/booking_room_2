@@ -2,10 +2,11 @@
   <v-container>
     <h2 class="text-h5 mb-4">เช็คอิน/เช็คเอาท์</h2>
     <v-data-table
-      :headers="cols({ room: 'ห้อง', guestName: 'ผู้จอง', checkIn: 'เช็คอิน', checkOut: 'เช็คเอาท์', status: 'สถานะ', actions: 'จัดการ' })"
+      :headers="cols({ id: 'เลขที่', room_number: 'ห้อง', guest_name: 'ผู้เข้าพัก', check_in_date: 'เช็คอิน', check_out_date: 'เช็คเอาท์', status: 'สถานะ', actions: 'จัดการ' })"
       :items
       :loading
     >
+      <template #item.status="{ value }">{{ statusNames[value] || value }}</template>
       <template #item.actions="{ item }">
         <v-btn v-if="next[item.status]" color="primary" size="small" @click="advance(item)">{{ next[item.status].label }}</v-btn>
       </template>
@@ -15,18 +16,18 @@
 
 <script setup>
 import axios from 'axios'
-import { cols, useList, send } from '../api'
+import { cols, useList, send, statusNames } from '../api'
 
-const { items, loading } = useList('/api/bookings')
+const { items, loading, load } = useList('/api/bookings')
 
-// สถานะปัจจุบัน -> ปุ่มที่กดได้ และสถานะถัดไป
+// สถานะปัจจุบัน -> ปุ่มที่กดได้ และ endpoint ของ backend
 const next = {
-  'ยืนยันแล้ว': { label: 'เช็คอิน', status: 'เช็คอินแล้ว' },
-  'เช็คอินแล้ว': { label: 'เช็คเอาท์', status: 'เสร็จสิ้น' },
+  booked: { label: 'เช็คอิน', path: 'check-in' },
+  checked_in: { label: 'เช็คเอาท์', path: 'check-out' },
 }
 
 async function advance(item) {
-  const { label, status } = next[item.status]
-  if (await send(() => axios.put(`/api/bookings/${item.id}`, { status }), `${label}เรียบร้อย`)) item.status = status
+  const { label, path } = next[item.status]
+  if (await send(() => axios.put(`/api/bookings/${item.id}/${path}`), `${label}เรียบร้อย`)) load()
 }
 </script>

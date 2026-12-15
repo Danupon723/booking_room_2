@@ -21,7 +21,6 @@ const router = useRouter()
 const form = ref({})
 
 async function login() {
-  const ok = await send(async () => saveSession((await axios.post('/api/login', form.value)).data))
-  if (ok) router.push('/app')
+  if (await send(async () => saveSession(await axios.post('/api/auth/login', form.value)))) router.push('/app')
 }
 </script>

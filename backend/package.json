@@ -1,15 +1,23 @@
 {
-  "name": "hotel-backend",
-  "version": "1.0.0",
+  "name": "room-booking-api",
   "private": true,
-  "type": "module",
+  "version": "1.0.0",
+  "engines": { "node": ">=24" },
   "scripts": {
-    "start": "node --env-file=.env --disable-warning=ExperimentalWarning src/server.js",
-    "dev": "node --env-file=.env --disable-warning=ExperimentalWarning --watch src/server.js",
-    "reset-db": "node -e \"require('fs').rmSync('data', { recursive: true, force: true })\""
+    "seed": "node seed.js",
+    "start": "node server.js",
+    "dev": "nodemon -L server.js",
+    "test": "node --test tests/logic.test.js",
+    "test:api": "node --test tests/api.test.js"
   },
   "dependencies": {
-    "express": "^5.3.0",
-    "jsonwebtoken": "^9.0.3"
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.14.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
   }
 }
